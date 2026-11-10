@@ -2,7 +2,7 @@ export const SITE = {
   firstName: 'Aditya',
   restName: 'Kamireddypalli',
   title: 'Aditya Kamireddypalli',
-  description: 'Robot learning and contact-rich manipulation',
+  description: 'Aditya Kamireddypalli is a robotics PhD researcher at the University of Edinburgh, working on contact-rich manipulation, Bayesian inference, and robot control.',
   url: 'https://kamiradi.github.io',
   subtitle: 'Robot Learning · Contact-Rich Manipulation · Probabilistic Inference',
   email: 'a.kamireddypalli@sms.ed.ac.uk',

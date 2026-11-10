@@ -4,6 +4,66 @@ import { SITE } from '../config/site';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 const { title, description=SITE.description }=Astro.props;
-const pageTitle=title?`${title} | ${SITE.title}`:SITE.title;
+const pageTitle=title?`${title} | ${SITE.title}`:`${SITE.title} | Robotics Researcher`;
+const canonicalURL=new URL(Astro.url.pathname, SITE.url);
+canonicalURL.pathname=canonicalURL.pathname.replace(/\/?$/, '/');
+const homeURL=new URL('/', SITE.url).href;
+const imageURL=new URL('/profile.jpeg', SITE.url).href;
+const isHome=Astro.url.pathname==='/';
+const structuredData={
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${homeURL}#person`,
+      name: SITE.title,
+      url: homeURL,
+      image: imageURL,
+      jobTitle: 'PhD Researcher in Robotics',
+      affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Edinburgh' },
+      sameAs: [SITE.links.googleScholar, SITE.links.github],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${homeURL}#website`,
+      name: SITE.title,
+      url: homeURL,
+      publisher: { '@id': `${homeURL}#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': homeURL,
+      url: homeURL,
+      name: pageTitle,
+      description,
+      mainEntity: { '@id': `${homeURL}#person` },
+      isPartOf: { '@id': `${homeURL}#website` },
+    },
+  ],
+};
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><title>{pageTitle}</title><meta name="description" content={description}/></head><body><Nav/><main class="shell"><slot/></main><Footer/></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width"/>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description}/>
+    <meta name="author" content={SITE.title}/>
+    <link rel="canonical" href={canonicalURL.href}/>
+    <link rel="sitemap" href="/sitemap-index.xml"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content={SITE.title}/>
+    <meta property="og:title" content={pageTitle}/>
+    <meta property="og:description" content={description}/>
+    <meta property="og:url" content={canonicalURL.href}/>
+    <meta property="og:image" content={imageURL}/>
+    <meta property="og:image:alt" content={SITE.title}/>
+    <meta name="twitter:card" content="summary"/>
+    <meta name="twitter:title" content={pageTitle}/>
+    <meta name="twitter:description" content={description}/>
+    <meta name="twitter:image" content={imageURL}/>
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}/>}
+  </head>
+  <body><Nav/><main class="shell"><slot/></main><Footer/></body>
+</html>

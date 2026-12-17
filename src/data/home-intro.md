@@ -3,8 +3,10 @@ I am a final-year PhD student in Robot Learning at the University of Edinburgh, 
 I am particularly interested in how robots can use **physical contact as Bayesian evidence** about the world. While vision provides broad information about the environment, contact provides local and precise information about geometry, pose, and the state of an interaction. My research explores how these complementary observations can be combined to update beliefs about the environment and improve both perception and control.
 
 <figure class="contact-demo">
-  <video controls muted playsinline preload="none" width="960" height="540" poster="/contact-fusion.jpg" src="/contact-fusion.mp4" aria-label="ContactFusion robot probing demonstration" aria-describedby="contact-caption">
-    <a href="/contact-fusion.mp4">Watch the ContactFusion demonstration</a>
+  <video controls muted playsinline preload="metadata" width="960" height="540" aria-label="ContactFusion robot probing demonstration" aria-describedby="contact-caption">
+    <source src="/contact-fusion-new.mp4" type="video/mp4">
+    <source src="https://media.slid.es/videos/2436019/eQicRPXK/contact_fusion_new.mp4" type="video/mp4">
+    <a href="https://media.slid.es/videos/2436019/eQicRPXK/contact_fusion_new.mp4">Watch the ContactFusion demonstration</a>
   </video>
   <figcaption id="contact-caption">The robot probes the surface (top left). The two visualisations show how ContactFusion updates its surface estimate with each contact.</figcaption>
 </figure>

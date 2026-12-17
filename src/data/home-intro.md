@@ -2,6 +2,13 @@ I am a final-year PhD student in Robot Learning at the University of Edinburgh, 
 
 I am particularly interested in how robots can use **physical contact as Bayesian evidence** about the world. While vision provides broad information about the environment, contact provides local and precise information about geometry, pose, and the state of an interaction. My research explores how these complementary observations can be combined to update beliefs about the environment and improve both perception and control.
 
+<figure class="contact-demo">
+  <video controls muted playsinline preload="none" width="960" height="540" poster="/contact-fusion.jpg" src="/contact-fusion.mp4" aria-label="ContactFusion robot probing demonstration" aria-describedby="contact-caption">
+    <a href="/contact-fusion.mp4">Watch the ContactFusion demonstration</a>
+  </video>
+  <figcaption id="contact-caption">The robot probes the surface (top left). The two visualisations show how ContactFusion updates its surface estimate with each contact.</figcaption>
+</figure>
+
 A central part of my work is Bayesian inference for robotics. I use Monte Carlo inference methods, including Markov chain Monte Carlo (MCMC) and Sequential Monte Carlo (SMC), to represent and update beliefs under uncertainty. I am particularly interested in combining probabilistic programming languages with simulation-in-the-loop, allowing physics simulators to serve as generative models for inference from visual and contact observations.
 
 I also study how the resulting posterior beliefs can directly inform robot actions. My work combines probabilistic inference with sampling-based planning and control, using contact information not only to estimate the world but also to adapt how a robot explores and interacts with it.
